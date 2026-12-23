@@ -1,0 +1,483 @@
+/* ============================================
+   📅 DETAILS — Date, Heure, Lieu (luxe minimaliste)
+   ============================================ */
+
+.details {
+  position: relative;
+  padding: 7rem 2rem;
+  background-color: #FFFFFF;
+  background-image: var(--details-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Overlay blanc/doré pour lisibilité */
+.details__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(250, 247, 242, 0.85) 50%,
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* --- Ornements décoratifs --- */
+.details__ornament {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  pointer-events: none;
+  opacity: 0.7;
+  z-index: 1;
+}
+
+.details__ornament--left {
+  left: 3rem;
+}
+
+.details__ornament--right {
+  right: 3rem;
+}
+
+.details__ornament span {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.details__ornament span:nth-child(1) {
+  width: 60px;
+}
+
+.details__ornament span:nth-child(2) {
+  width: 100px;
+  margin-left: -20px;
+}
+
+.details__ornament span:nth-child(3) {
+  width: 60px;
+}
+
+.details__ornament--right span:nth-child(2) {
+  margin-left: 0;
+  margin-right: -20px;
+}
+
+/* --- Conteneur --- */
+.details__container {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  z-index: 1;
+}
+
+/* --- En-tête --- */
+.details__header {
+  text-align: center;
+  margin-bottom: 4rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.details__icon-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(201, 169, 97, 0.2);
+}
+
+.details__icon-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 169, 97, 0.3);
+  animation: ringPulse 3s ease-in-out infinite;
+}
+
+@keyframes ringPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.2;
+  }
+}
+
+.details__header-icon {
+  font-size: 1.75rem;
+  color: var(--gold);
+}
+
+.details__eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--brown-light);
+  margin-bottom: 0.75rem;
+}
+
+.details__title {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  color: var(--brown-dark);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* --- Divider décoratif --- */
+.details__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.details__divider span:not(.details__divider-dot) {
+  width: 50px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.details__divider-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(201, 169, 97, 0.25);
+}
+
+/* --- Grille de cartes --- */
+.details__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+}
+
+/* 🎨 CARTE AMÉLIORÉE — verre dépoli + reflet + double ligne dorée */
+.details__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2.75rem 1.5rem 2.5rem;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-radius: 22px;
+  border: 1px solid rgba(201, 169, 97, 0.35);
+  box-shadow:
+    0 4px 20px rgba(62, 47, 28, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease,
+    background 0.45s ease;
+  overflow: hidden;
+  animation: cardAppear 0.7s ease-out both;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Ligne dorée en haut */
+.details__card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transition: width 0.45s ease;
+  z-index: 2;
+}
+
+/* Ligne dorée en bas (apparaît au hover) */
+.details__card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transition: width 0.45s ease;
+  z-index: 2;
+}
+
+/* Reflet lumineux animé */
+.details__card-shine {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.6) 50%,
+    transparent 65%
+  );
+  transform: translateX(-100%) rotate(0deg);
+  transition: transform 0.9s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.details__card:hover {
+  transform: translateY(-8px) scale(1.02);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--gold);
+  box-shadow:
+    0 20px 48px rgba(62, 47, 28, 0.14),
+    0 0 0 1px rgba(201, 169, 97, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.details__card:hover::before {
+  width: 80%;
+}
+
+.details__card:hover::after {
+  width: 60%;
+}
+
+.details__card:hover .details__card-shine {
+  transform: translateX(100%) rotate(0deg);
+}
+
+/* Icône dans un cercle */
+.details__card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--brown);
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--gold);
+  box-shadow: 0 6px 18px rgba(201, 169, 97, 0.18);
+  transition: transform 0.4s ease, background 0.4s ease, color 0.4s ease,
+    box-shadow 0.4s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.details__card:hover .details__card-icon {
+  transform: scale(1.1) rotate(6deg);
+  background: var(--gold);
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(201, 169, 97, 0.35);
+}
+
+/* Label */
+.details__card-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--brown-light);
+  margin-bottom: 0.6rem;
+  position: relative;
+  z-index: 2;
+  transition: color 0.4s ease, letter-spacing 0.4s ease;
+}
+
+.details__card:hover .details__card-label {
+  color: var(--brown);
+  letter-spacing: 5px;
+}
+
+/* Valeur */
+.details__card-value {
+  font-family: var(--font-title);
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  font-weight: 600;
+  color: var(--brown-dark);
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+  position: relative;
+  z-index: 2;
+  transition: color 0.4s ease, transform 0.4s ease;
+}
+
+.details__card:hover .details__card-value {
+  color: var(--brown);
+  transform: scale(1.04);
+}
+
+/* Sous-texte */
+.details__card-sub {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text);
+  opacity: 0.75;
+  position: relative;
+  z-index: 2;
+}
+
+/* --- Note de bas de section --- */
+.details__note-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.details__note-icon {
+  font-size: 1.75rem;
+  color: var(--gold);
+  animation: cheer 2.5s ease-in-out infinite;
+}
+
+@keyframes cheer {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+.details__note {
+  text-align: center;
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--brown);
+  line-height: 1.8;
+}
+
+/* --- Animation d'apparition --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   📱 Responsive
+   ============================================ */
+
+@media (max-width: 900px) {
+  .details__ornament {
+    display: none;
+  }
+
+  .details__grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .details__card {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .details {
+    background-attachment: scroll;
+  }
+}
+
+@media (max-width: 600px) {
+  .details {
+    padding: 5rem 1.5rem;
+  }
+
+  .details__header {
+    margin-bottom: 3rem;
+  }
+
+  .details__icon-wrapper {
+    width: 64px;
+    height: 64px;
+  }
+
+  .details__header-icon {
+    font-size: 1.4rem;
+  }
+
+  .details__card-icon {
+    width: 58px;
+    height: 58px;
+    font-size: 1.3rem;
+  }
+
+  .details__note {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .details__divider span:not(.details__divider-dot) {
+    width: 30px;
+  }
+}
+
+/* Accessibilité */
+@media (prefers-reduced-motion: reduce) {
+  .details__header,
+  .details__card,
+  .details__note-wrapper,
+  .details__note-icon,
+  .details__icon-wrapper::before {
+    animation: none;
+  }
+
+  .details__card-shine {
+    display: none;
+  }
+}

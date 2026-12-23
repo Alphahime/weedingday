@@ -1,0 +1,60 @@
+/* ============================================
+   🌸 FLOWERS — Pluie de pétales
+   ============================================ */
+
+.flowers {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.flowers__petal {
+  position: absolute;
+  top: -10%;
+  left: var(--petal-left);
+  width: var(--petal-size);
+  height: var(--petal-size);
+  opacity: 0;
+  filter: drop-shadow(0 2px 4px rgba(62, 47, 28, 0.15));
+  animation: petalFall var(--petal-duration) linear var(--petal-delay) infinite;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+/* Animation de chute avec dérive + rotation */
+@keyframes petalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(var(--petal-rotate));
+  }
+  10% {
+    opacity: var(--petal-opacity);
+  }
+  50% {
+    opacity: var(--petal-opacity);
+  }
+  90% {
+    opacity: var(--petal-opacity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--petal-drift), 110vh, 0) rotate(calc(var(--petal-rotate) + 720deg));
+  }
+}
+
+/* Respect de l'accessibilité : réduire l'animation si demandé */
+@media (prefers-reduced-motion: reduce) {
+  .flowers {
+    display: none;
+  }
+}
+
+/* Sur très petits écrans, on réduit le nombre de pétales */
+@media (max-width: 480px) {
+  .flowers__petal {
+    /* On garde toutes les pétales mais on réduit l'opacité */
+    opacity: 0;
+  }
+}
