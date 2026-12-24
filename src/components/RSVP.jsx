@@ -12,7 +12,7 @@ import {
 import { GiEnvelope, GiChampagneCork } from 'react-icons/gi';
 
 // 📱 Numéro WhatsApp du gestionnaire (format international, sans + ni espaces)
-const WHATSAPP_NUMBER = '34613255371';
+const WHATSAPP_NUMBER = '41779225600';
 
 export default function RSVP() {
   const [form, setForm] = useState({
